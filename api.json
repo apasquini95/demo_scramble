@@ -1,5 +1,5 @@
 {
-    "openapi": "3.1.0",
+    "openapi": "3.1.2",
     "info": {
         "title": "Laravel",
         "version": "0.0.1"
@@ -10,102 +10,113 @@
         }
     ],
     "paths": {
-        "/endpoint-with-optional-path-param/{user}": {
+        "/my-handler": {
             "get": {
-                "operationId": "optional_path_param",
+                "operationId": "my.myHandler",
                 "tags": [
                     "My"
                 ],
-                "parameters": [
-                    {
-                        "name": "user",
-                        "in": "path",
-                        "required": true,
-                        "description": "**Optional**",
-                        "schema": {
-                            "type": [
-                                "string",
-                                "null"
-                            ],
-                            "default": null
-                        },
-                        "x-optional": true
+                "responses": {
+                    "200": {
+                        "description": "`MyDeprecatedResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/MyDeprecatedResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "MyDeprecatedResource": {
+                "type": "object",
+                "properties": {
+                    "old_prop1": {
+                        "anyOf": [
+                            {
+                                "description": "Please use new_prop",
+                                "deprecated": true,
+                                "$ref": "#/components/schemas/MyOtherResource"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     },
-                    {
-                        "name": "test_param",
-                        "in": "query",
-                        "schema": {
-                            "type": "boolean",
-                            "default": false
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "integer"
-                                }
+                    "old_prop2": {
+                        "description": "Please use new_prop",
+                        "deprecated": true,
+                        "anyOf": [
+                            {
+                                "type": "object",
+                                "properties": {
+                                    "key": {
+                                        "type": "string",
+                                        "const": "value"
+                                    }
+                                },
+                                "required": [
+                                    "key"
+                                ]
+                            },
+                            {
+                                "$ref": "#/components/schemas/MyOtherResource"
                             }
-                        }
-                    }
-                }
-            }
-        },
-        "/splitted-endpoint/{user}": {
-            "get": {
-                "operationId": "required_path_param",
-                "tags": [
-                    "My"
-                ],
-                "parameters": [
-                    {
-                        "name": "user",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": [
-                                "string",
-                                "null"
-                            ],
-                            "default": null
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "integer"
-                                }
+                        ]
+                    },
+                    "old_prop3": {
+                        "description": "Please use new_prop",
+                        "deprecated": true,
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/MyOtherResource"
+                            },
+                            {
+                                "type": "integer",
+                                "enum": [
+                                    8
+                                ]
                             }
-                        }
+                        ]
+                    },
+                    "new_prop": {
+                        "type": "integer",
+                        "const": 1
                     }
-                }
-            }
-        },
-        "/splitted-endpoint": {
-            "get": {
-                "operationId": "only_test_param",
-                "tags": [
-                    "My"
+                },
+                "required": [
+                    "old_prop1",
+                    "old_prop2",
+                    "old_prop3",
+                    "new_prop"
                 ],
-                "responses": {
-                    "200": {
-                        "description": "",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        }
+                "title": "MyDeprecatedResource"
+            },
+            "MyOtherResource": {
+                "type": "object",
+                "properties": {
+                    "special_prop": {
+                        "type": "string",
+                        "const": "hello"
                     }
-                }
+                },
+                "required": [
+                    "special_prop"
+                ],
+                "title": "MyOtherResource"
             }
         }
     }

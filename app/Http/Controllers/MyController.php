@@ -2,14 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\MyOtherResource;
+use App\Http\Resources\MyDeprecatedResource;
 use App\Models\User;
 use Illuminate\Http\Request;
 
 class MyController extends Controller
 {
-    public function myHandler(Request $request, ?User $user = null): int
+    public function myHandler()
     {
-        $bool = $request->boolean('test_param');
-        return $bool ? $user->id : -1;
+        return new MyDeprecatedResource([]);
     }
 }
