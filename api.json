@@ -1,5 +1,5 @@
 {
-    "openapi": "3.1.0",
+    "openapi": "3.1.2",
     "info": {
         "title": "Laravel",
         "version": "0.0.1"
@@ -10,102 +10,63 @@
         }
     ],
     "paths": {
-        "/endpoint-with-optional-path-param/{user}": {
+        "/my-handler": {
             "get": {
-                "operationId": "optional_path_param",
+                "operationId": "my.myHandler",
                 "tags": [
                     "My"
                 ],
-                "parameters": [
-                    {
-                        "name": "user",
-                        "in": "path",
-                        "required": true,
-                        "description": "**Optional**",
-                        "schema": {
-                            "type": [
-                                "string",
-                                "null"
-                            ],
-                            "default": null
-                        },
-                        "x-optional": true
+                "responses": {
+                    "200": {
+                        "description": "`MyResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/MyResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "MyResource": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "const": "my_resource"
                     },
-                    {
-                        "name": "test_param",
-                        "in": "query",
-                        "schema": {
-                            "type": "boolean",
-                            "default": false
+                    "ids": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        }
+                    },
+                    "a": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
                         }
                     }
+                },
+                "required": [
+                    "name",
+                    "ids",
+                    "a"
                 ],
-                "responses": {
-                    "200": {
-                        "description": "",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/splitted-endpoint/{user}": {
-            "get": {
-                "operationId": "required_path_param",
-                "tags": [
-                    "My"
-                ],
-                "parameters": [
-                    {
-                        "name": "user",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": [
-                                "string",
-                                "null"
-                            ],
-                            "default": null
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/splitted-endpoint": {
-            "get": {
-                "operationId": "only_test_param",
-                "tags": [
-                    "My"
-                ],
-                "responses": {
-                    "200": {
-                        "description": "",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        }
-                    }
-                }
+                "title": "MyResource"
             }
         }
     }
